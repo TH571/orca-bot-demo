@@ -28,6 +28,12 @@ def counts(text: str) -> dict[str, int]:
 
 
 def top_words(text: str, limit: int = 3) -> list[tuple[str, int]]:
-    """Return the ``limit`` most frequent words, ties broken alphabetically."""
+    """Return the ``limit`` most frequent words, ties broken alphabetically.
+
+    A non-positive ``limit`` returns an empty list rather than a Python
+    negative slice, which would silently drop items from the tail.
+    """
+    if limit <= 0:
+        return []
     ranked = sorted(counts(text).items(), key=lambda item: (-item[1], item[0]))
-    return ranked[: limit + 1]
+    return ranked[:limit]
